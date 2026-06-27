@@ -1,0 +1,35 @@
+{
+  "name": "wudong-group3-backend",
+  "version": "1.0.0",
+  "description": "乌东文旅 - 住·住宿预订模块 后端接口",
+  "scripts": {
+    "dev": "ts-node src/app.ts",
+    "build": "tsc",
+    "start": "node dist/app.js"
+  },
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^15.6.0",
+    "@types/koa__router": "^12.0.5",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.0",
+    "koa-body": "^6.0.1",
+    "koa-router": "^12.0.1",
+    "mysql2": "^3.9.0",
+    "reflect-metadata": "^0.1.14",
+    "typeorm": "^0.3.20",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/koa": "^2.15.0",
+    "@types/koa-router": "^7.4.8",
+    "@types/node": "^20.11.0",
+    "@types/uuid": "^9.0.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  }
+}

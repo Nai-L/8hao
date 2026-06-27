@@ -1,0 +1,141 @@
+<view class="container">
+  <!-- 加载中 -->
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>正在加载预订信息...</text>
+    </view>
+  </block>
+
+  <!-- 表单 -->
+  <block wx:elif="{{roomType}}">
+    <!-- 房型信息卡片 -->
+    <view class="card" style="padding:24rpx;margin-bottom:24rpx;">
+      <view style="display:flex;align-items:center;">
+        <view style="flex:1;">
+          <view style="font-size:30rpx;font-weight:600;">{{bnb.name}}</view>
+          <view style="font-size:26rpx;color:#595959;">{{roomType.name}}</view>
+          <view style="font-size:22rpx;color:#8C8C8C;">{{roomType.bedType}} · {{roomType.area}}㎡ · 可住{{roomType.capacity}}人</view>
+        </view>
+        <view style="text-align:right;">
+          <text class="price"><text class="price-unit">¥</text>{{roomType.basePrice}}</text>
+          <view style="font-size:20rpx;color:#8C8C8C;">/晚</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 预订表单 -->
+    <view class="card" style="padding:24rpx;margin-bottom:24rpx;">
+      <view style="font-size:32rpx;font-weight:600;margin-bottom:24rpx;">填写预订信息</view>
+
+      <!-- 日期 -->
+      <view style="margin-bottom:20rpx;">
+        <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">入住日期 *</view>
+        <input
+          type="date"
+          value="{{checkinDate}}"
+          bindchange="onCheckinChange"
+          min="{{today}}"
+          style="width:100%;height:72rpx;padding:0 16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;"
+        />
+      </view>
+      <view style="margin-bottom:20rpx;">
+        <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">离店日期 *</view>
+        <input
+          type="date"
+          value="{{checkoutDate}}"
+          bindchange="onCheckoutChange"
+          min="{{checkinDate}}"
+          style="width:100%;height:72rpx;padding:0 16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;"
+        />
+      </view>
+
+      <!-- 入住人 -->
+      <view style="margin-bottom:20rpx;">
+        <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">入住人姓名 *</view>
+        <input
+          value="{{guestName}}"
+          bindinput="onGuestNameInput"
+          placeholder="请输入姓名"
+          style="width:100%;height:72rpx;padding:0 16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;"
+        />
+      </view>
+      <view style="margin-bottom:20rpx;">
+        <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">手机号 *</view>
+        <input
+          type="number"
+          value="{{guestPhone}}"
+          bindinput="onGuestPhoneInput"
+          placeholder="请输入手机号"
+          maxlength="11"
+          style="width:100%;height:72rpx;padding:0 16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;"
+        />
+      </view>
+
+      <!-- 人数和间数 -->
+      <view style="display:flex;gap:16rpx;margin-bottom:20rpx;">
+        <view style="flex:1;">
+          <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">入住人数</view>
+          <picker mode="selector" range="{{[1,2,3,4]}}" bindchange="onGuestCountChange">
+            <view style="height:72rpx;padding:0 16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;display:flex;align-items:center;">
+              {{guestCount}}人
+            </view>
+          </picker>
+        </view>
+        <view style="flex:1;">
+          <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">预订间数</view>
+          <picker mode="selector" range="{{['1','2','3','4','5']}}" bindchange="onRoomCountChange">
+            <view style="height:72rpx;padding:0 16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;display:flex;align-items:center;">
+              {{roomCount}}间
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 备注 -->
+      <view style="margin-bottom:20rpx;">
+        <view style="font-size:26rpx;font-weight:500;margin-bottom:8rpx;">备注</view>
+        <textarea
+          value="{{remark}}"
+          bindinput="onRemarkInput"
+          placeholder="如有特殊需求，请在此备注"
+          style="width:100%;min-height:120rpx;padding:16rpx;border:1rpx solid #E5E5E5;border-radius:12rpx;font-size:28rpx;"
+        />
+      </view>
+
+      <!-- 价格明细 -->
+      <block wx:if="{{nights > 0}}">
+        <view style="border-top:1rpx solid #E5E5E5;padding-top:16rpx;">
+          <view style="display:flex;justify-content:space-between;margin-bottom:8rpx;color:#595959;">
+            <text>¥{{roomType.basePrice}} × {{nights}}晚 × {{roomCount}}间</text>
+            <text>¥{{roomType.basePrice * nights * roomCount}}</text>
+          </view>
+          <view style="display:flex;justify-content:space-between;font-size:32rpx;font-weight:700;">
+            <text>合计</text>
+            <text class="price">¥{{totalPrice}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view style="display:flex;gap:16rpx;margin-bottom:40rpx;">
+      <button class="btn-secondary" style="flex:1;" bindtap="onCancel">取消</button>
+      <button
+        class="btn-primary"
+        style="flex:2;"
+        bindtap="handleSubmit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '提交中...' : '确认预订'}}
+      </button>
+    </view>
+  </block>
+
+  <!-- 不存在 -->
+  <block wx:else>
+    <view class="empty" style="padding-top:160rpx;">
+      <view class="empty-icon">🔍</view>
+      <view class="empty-title">房型不存在</view>
+    </view>
+  </block>
+</view>
